@@ -24,7 +24,7 @@
           <plugin>
             <groupId>com.github.spotbugs</groupId>
             <artifactId>spotbugs-maven-plugin</artifactId>
-            <version>4.7.3.2</version>
+            <version>4.10.5.0</version>
             <dependencies>
               <!-- overwrite dependency on spotbugs if you want to specify the version of spotbugs -->
               <dependency>
@@ -85,7 +85,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-antrun-plugin</artifactId>
-            <version>3.1.0</version>
+            <version>3.2.0</version>
             <executions>
               <execution>
                 <phase>compile</phase>
@@ -115,7 +115,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.12.1</version>
+        <version>3.16.0</version>
         <configuration>
           <release>17</release>
           <testExcludes>
@@ -127,7 +127,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.5</version>
+        <version>3.7.0</version>
         <configuration>
           <reuseForks>true</reuseForks>
           <argLine>
@@ -171,25 +171,14 @@
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- com.github.umjammer -->
       <artifactId>vavi-commons</artifactId>
-      <version>1.1.24</version>
+      <version>1.1.25</version>
     </dependency>
 
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- com.github.fge / com.github.umjammer -->
       <artifactId>vavi-nio-file-base</artifactId>
-      <version>0.0.19</version>
-      <exclusions>
-        <exclusion>
-          <groupId>org.eclipse.jetty</groupId>
-          <artifactId>jetty-http</artifactId>
-        </exclusion>
-      </exclusions>
+      <version>0.0.20</version>
     </dependency>
-<dependency>
-  <groupId>org.eclipse.jetty</groupId>
-  <artifactId>jetty-http</artifactId>
-  <version>12.1.14</version>
-</dependency>
 
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- moe.yo3explorer / com.github.umjammer -->
@@ -211,72 +200,12 @@
     <dependency>
       <groupId>vavi</groupId>
       <artifactId>vavi-nio-file-emu</artifactId>
-      <version>2.0.9</version>
-      <exclusions>
-        <exclusion>
-          <groupId>com.github.umjammer</groupId>
-          <artifactId>vavi-awt</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>tools.jackson.core</groupId>
-          <artifactId>jackson-core</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>tools.jackson.core</groupId>
-          <artifactId>jackson-databind</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>org.jsoup</groupId>
-          <artifactId>jsoup</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>org.apache.httpcomponents.client5</groupId>
-          <artifactId>httpclient5</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>org.apache.httpcomponents.core5</groupId>
-          <artifactId>httpcore5-h2</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>org.apache.httpcomponents.core5</groupId>
-          <artifactId>httpcore5</artifactId>
-        </exclusion>
-      </exclusions>
+      <version>2.0.10</version>
     </dependency>
-<dependency>
-  <groupId>tools.jackson.core</groupId>
-  <artifactId>jackson-core</artifactId>
-  <version>3.2.3</version>
-</dependency>
-<dependency>
-  <groupId>tools.jackson.core</groupId>
-  <artifactId>jackson-databind</artifactId>
-  <version>3.2.3</version>
-</dependency>
-<dependency>
-  <groupId>org.jsoup</groupId>
-  <artifactId>jsoup</artifactId>
-  <version>1.23.2</version>
-</dependency>
-<dependency>
-  <groupId>org.apache.httpcomponents.client5</groupId>
-  <artifactId>httpclient5</artifactId>
-  <version>5.6.4</version>
-</dependency>
-<dependency>
-  <groupId>org.apache.httpcomponents.core5</groupId>
-  <artifactId>httpcore5-h2</artifactId>
-  <version>5.4.4</version>
-</dependency>
-<dependency>
-  <groupId>org.apache.httpcomponents.core5</groupId>
-  <artifactId>httpcore5</artifactId>
-  <version>5.4.4</version>
-</dependency>
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- vavi / com.github.umjammer -->
       <artifactId>vavi-nio-file-fat</artifactId>
-      <version>1.0.10</version>
+      <version>1.0.11</version>
     </dependency>
 
     <dependency>
@@ -288,18 +217,18 @@
     <dependency>
       <groupId>com.squareup.okhttp3</groupId>
       <artifactId>okhttp-jvm</artifactId>
-      <version>5.5.0</version>
+      <version>5.5.1</version>
     </dependency>
 
     <dependency>
       <groupId>org.tukaani</groupId>
       <artifactId>xz</artifactId>
-      <version>1.12</version>
+      <version>1.13</version>
     </dependency>
     <dependency>
       <groupId>com.github.umjammer</groupId>
       <artifactId>vavi-sound-flac-nayuki</artifactId>
-      <version>0.0.2</version>
+      <version>0.0.3</version>
     </dependency>
 
     <dependency>
@@ -312,6 +241,12 @@
           <artifactId>vavi-nio-file-base</artifactId>
         </exclusion>
       </exclusions>
+    </dependency>
+
+    <dependency>
+      <groupId>vavi</groupId>
+      <artifactId>vavi-apps-registryviewer</artifactId>
+      <version>1.0.3-SNAPSHOT</version>
     </dependency>
 
     <dependency>
@@ -370,7 +305,7 @@
     <dependency>
       <groupId>org.apache.maven</groupId>
       <artifactId>maven-plugin-api</artifactId>
-      <version>3.10.0</version>
+      <version>3.10.3</version>
       <scope>test</scope>
     </dependency>
 
@@ -385,7 +320,7 @@
     <dependency>
       <groupId>org.jmdns</groupId>
       <artifactId>jmdns</artifactId>
-      <version>3.6.3</version>
+      <version>3.6.5</version>
       <scope>test</scope>
     </dependency>
 
