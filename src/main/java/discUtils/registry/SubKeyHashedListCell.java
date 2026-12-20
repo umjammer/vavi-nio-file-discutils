@@ -37,7 +37,7 @@ public final class SubKeyHashedListCell extends ListCell {
 
     private String hashType;
 
-    private final RegistryHive hive;
+    private final RegistryHiveImpl hive;
 
     private List<Integer> nameHashes;
 
@@ -45,7 +45,7 @@ public final class SubKeyHashedListCell extends ListCell {
 
     private List<Integer> subKeyIndexes;
 
-    public SubKeyHashedListCell(RegistryHive hive, String hashType) {
+    public SubKeyHashedListCell(RegistryHiveImpl hive, String hashType) {
         super(-1);
         this.hive = hive;
         this.hashType = hashType;
@@ -53,7 +53,7 @@ public final class SubKeyHashedListCell extends ListCell {
         nameHashes = new ArrayList<>();
     }
 
-    public SubKeyHashedListCell(RegistryHive hive, int index) {
+    public SubKeyHashedListCell(RegistryHiveImpl hive, int index) {
         super(index);
         this.hive = hive;
     }
@@ -264,11 +264,11 @@ public final class SubKeyHashedListCell extends ListCell {
 
     private static class KeyFinder implements Comparator<Integer> {
 
-        private final RegistryHive hive;
+        private final RegistryHiveImpl hive;
 
         private final String searchName;
 
-        public KeyFinder(RegistryHive hive, String searchName) {
+        public KeyFinder(RegistryHiveImpl hive, String searchName) {
             this.hive = hive;
             this.searchName = searchName;
         }

@@ -51,7 +51,7 @@ public abstract class Cell implements IByteArraySerializable {
 
     @Override public abstract void writeTo(byte[] buffer, int offset);
 
-    public static Cell parse(RegistryHive hive, int index, byte[] buffer, int pos) {
+    public static Cell parse(RegistryHiveImpl hive, int index, byte[] buffer, int pos) {
         String type = new String(buffer, pos, 2, StandardCharsets.US_ASCII);
         Cell result = switch (type) {
             case "nk" -> new KeyNodeCell(index);

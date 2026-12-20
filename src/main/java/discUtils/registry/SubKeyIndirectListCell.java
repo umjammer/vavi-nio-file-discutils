@@ -34,9 +34,9 @@ import vavi.util.ByteUtil;
 
 final class SubKeyIndirectListCell extends ListCell {
 
-    private final RegistryHive hive;
+    private final RegistryHiveImpl hive;
 
-    public SubKeyIndirectListCell(RegistryHive hive, int index) {
+    public SubKeyIndirectListCell(RegistryHiveImpl hive, int index) {
         super(index);
         this.hive = hive;
     }
@@ -236,11 +236,11 @@ final class SubKeyIndirectListCell extends ListCell {
 
     private static class KeyFinder implements Comparator<Integer> {
 
-        private final RegistryHive hive;
+        private final RegistryHiveImpl hive;
 
         private final String searchName;
 
-        public KeyFinder(RegistryHive hive, String searchName) {
+        public KeyFinder(RegistryHiveImpl hive, String searchName) {
             this.hive = hive;
             this.searchName = searchName;
         }

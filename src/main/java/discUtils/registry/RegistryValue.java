@@ -34,9 +34,9 @@ public final class RegistryValue {
 
     private final ValueCell cell;
 
-    private final RegistryHive hive;
+    private final RegistryHiveImpl hive;
 
-    public RegistryValue(RegistryHive hive, ValueCell cell) {
+    public RegistryValue(RegistryHiveImpl hive, ValueCell cell) {
         this.hive = hive;
         this.cell = cell;
     }

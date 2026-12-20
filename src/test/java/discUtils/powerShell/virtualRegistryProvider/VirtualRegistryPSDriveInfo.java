@@ -39,7 +39,7 @@ public final class VirtualRegistryPSDriveInfo extends PSDriveInfo {
     public VirtualRegistryPSDriveInfo(PSDriveInfo toCopy, String root, Stream stream) {
         super(toCopy.getName(), toCopy.getProvider(), root, toCopy.getDescription(), toCopy.getCredential());
         hiveStream = stream;
-        hive = new RegistryHive(hiveStream, Ownership.Dispose);
+        hive = RegistryHive.open(hiveStream, Ownership.Dispose);
     }
 
     public void close() throws IOException {

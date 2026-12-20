@@ -12,14 +12,13 @@ import dotnet4j.io.FileAccess;
 import dotnet4j.io.FileMode;
 import dotnet4j.io.FileStream;
 import dotnet4j.io.Stream;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import vavi.util.Debug;
 
 
 /**
- * for "regf"
+ * for "regf" and "CREG" (win95)
  *
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (nsano)
  * @version 0.00 2022-12-04 nsano initial version <br>
@@ -31,7 +30,7 @@ public class TestCase {
     @DisplayName("windows10")
     void test1() throws Exception {
         Stream stream = new FileStream("src/test/resources/ntuser.dat", FileMode.Open, FileAccess.Read);
-        RegistryHive hive = new RegistryHive(stream);
+        RegistryHive hive = RegistryHive.open(stream);
 Debug.println(hive);
         RegistryKey root = hive.getRoot();
         walk(root);
@@ -48,19 +47,18 @@ System.err.println(key.getName() + ": " + key);
     @DisplayName("bcd")
     void test2() throws Exception {
         Stream stream = new FileStream("src/test/resources/win10.bcd", FileMode.Open, FileAccess.Read);
-        RegistryHive hive = new RegistryHive(stream);
+        RegistryHive hive = RegistryHive.open(stream);
 Debug.println(hive);
         RegistryKey root = hive.getRoot();
         walk(root);
     }
 
     @Test
-    @Disabled("doesn't work, not regf")
     @DisplayName("win95")
     void test3() throws Exception {
         Stream stream = new FileStream("../../vavi/vavi-apps-registryviewer/src/test/resources/user.dat", FileMode.Open, FileAccess.Read);
-        RegistryHive hive = new RegistryHive(stream);
-        Debug.println(hive);
+        RegistryHive hive = RegistryHive.open(stream);
+Debug.println(hive);
         RegistryKey root = hive.getRoot();
         walk(root);
     }
