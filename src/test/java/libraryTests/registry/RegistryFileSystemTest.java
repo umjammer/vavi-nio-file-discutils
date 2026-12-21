@@ -55,7 +55,7 @@ class RegistryFileSystemTest {
 
     static final String FS = File.separator;
 
-    static final String WIN95 = "../../vavi/vavi-apps-registryviewer/src/test/resources/user.dat";
+    static final String WIN95 = "src/test/resources/user.dat";
     static final String WIN10 = "src/test/resources/ntuser.dat";
 
     static DiscFileSystem detectAndOpen(Stream stream) {
