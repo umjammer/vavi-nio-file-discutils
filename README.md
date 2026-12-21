@@ -1,7 +1,7 @@
 [![Release](https://jitpack.io/v/umjammer/vavi-nio-file-discutils.svg)](https://jitpack.io/#umjammer/vavi-nio-file-discutils)
 [![Java CI](https://github.com/umjammer/vavi-nio-file-discutils/actions/workflows/maven.yml/badge.svg)](https://github.com/umjammer/vavi-nio-file-discutils/actions/workflows/maven.yml)
 [![CodeQL](https://github.com/umjammer/vavi-nio-file-discutils/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/umjammer/vavi-nio-file-discutils/actions/workflows/codeql-analysis.yml)
-![Java](https://img.shields.io/badge/Java-17-b07219)
+![Java](https://img.shields.io/badge/Java-25-b07219)
 [![Parent](https://img.shields.io/badge/Parent-vavi--apps--fuse-pink)](https://github.com/umjammer/vavi-apps-fuse)
 
 # vavi-nio-file-discutils
@@ -28,7 +28,8 @@ you can also mount all formats using fuse.
 | XVA      |                |        |                |      |      |    |       | -     |       |        |                                                                                                                                       |
 | VMDK     |                |        |                |      |      |    |       | -     |       |        |                                                                                                                                       |
 | DMG      | ✅              |        |                |      |      |    |       |       |       |        |                                                                                                                                       |
-| Registry | ✅              |        |                |      |      |    |       | -     | -     | -      | Windows 10's registry                                                                                                                 |
+| Registry | ✅              |        | ✅              |      |      |    |       | -     | -     | -      | Windows 10's registry (regf), keys as directories, values as files, env `forceType`: `RAW`                                            |
+| ├ Win9x  | ✅              |        | ✅              |      |      |    |       | -     | -     | -      | Windows 95's registry (CREG), read only, [vavi-apps-registryviewer](https://github.com/umjammer/vavi-apps-registryviewer)             |
 | ├ BCD    | ✅              |        |                |      |      |    |       | -     | -     | -      | Windows XP's bcd                                                                                                                      |
 | iSCSI    | ✅ (fat16)      | ✅      | ✅              |      |      |    |       |       |       |        | server [jscsi](https://github.com/sebastiangraf/jSCSI) (test scoped)                                                                  |
 | NFS      | ✅              | ✅      | ✅              |      |      |    |       |       |       | -      | server [nfs4j](https://github.com/dcache/nfs4j) (test scoped)                                                                         |

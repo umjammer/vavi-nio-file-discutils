@@ -135,7 +135,7 @@ public class Program extends ProgramBase {
                     // complex multi-volume / multi-boot scenarios at all.
 
                     try (Stream bcdStream = destNtfs.openFile(FS + "boot" + FS + "BCD", FileMode.Open, FileAccess.ReadWrite);
-                            RegistryHive hive = new RegistryHive(bcdStream)) {
+                            RegistryHive hive = RegistryHive.open(bcdStream)) {
                         Store store = new Store(hive.getRoot());
                         for (BcdObject obj : store.getObjects()) {
                             for (Element elem : obj.getElements()) {

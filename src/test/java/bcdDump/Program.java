@@ -51,7 +51,7 @@ public class Program extends ProgramBase {
     @Override
     protected void doRun() throws IOException {
         try (Stream fileStream = File.openRead(bcdFile);
-             RegistryHive hive = new RegistryHive(fileStream)) {
+             RegistryHive hive = RegistryHive.open(fileStream)) {
 
             Store bcdDb = new Store(hive.getRoot());
             for (BcdObject obj : bcdDb.getObjects()) {

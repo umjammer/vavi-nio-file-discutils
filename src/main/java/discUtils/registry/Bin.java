@@ -46,11 +46,11 @@ public final class Bin {
 
     private final BinHeader header;
 
-    private final RegistryHive hive;
+    private final RegistryHiveImpl hive;
 
     private final long streamPos;
 
-    public Bin(RegistryHive hive, Stream stream) {
+    public Bin(RegistryHiveImpl hive, Stream stream) {
         this.hive = hive;
         fileStream = stream;
         streamPos = stream.position();

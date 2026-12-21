@@ -66,7 +66,7 @@ class RegistryHiveTest {
      * @param args 0: registry file
      */
     public static void main(String[] args) throws Exception {
-        RegistryHive hive = new RegistryHive(new FileStream(args[0], FileMode.Open));
+        RegistryHive hive = RegistryHive.open(new FileStream(args[0], FileMode.Open));
         hive.getRoot().getSubKeys().forEach(RegistryHiveTest::dump);
     }
 
