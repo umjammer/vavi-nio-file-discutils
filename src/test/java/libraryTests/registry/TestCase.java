@@ -56,7 +56,7 @@ Debug.println(hive);
     @Test
     @DisplayName("win95")
     void test3() throws Exception {
-        Stream stream = new FileStream("../../vavi/vavi-apps-registryviewer/src/test/resources/user.dat", FileMode.Open, FileAccess.Read);
+        Stream stream = new FileStream("src/test/resources/user.dat", FileMode.Open, FileAccess.Read);
         RegistryHive hive = RegistryHive.open(stream);
 Debug.println(hive);
         RegistryKey root = hive.getRoot();
