@@ -128,7 +128,7 @@ public class DirectoryEntry {
             return (firstClusterHi & 0xffff) << 16 | (firstClusterLo & 0xffff);
         }
 
-        return firstClusterLo;
+        return firstClusterLo & 0xffff;
     }
 
     public void setFirstCluster(int value) {

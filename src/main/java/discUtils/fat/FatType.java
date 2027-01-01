@@ -103,7 +103,7 @@ public enum FatType {
             return (val & 0xffff) == 0xfff7;
         }
         @Override public int getNext(int cluster, byte[] buffer) {
-            return ByteUtil.readLeShort(buffer, cluster * 2);
+            return ByteUtil.readLeShort(buffer, cluster * 2) & 0xffff;
         }
         @Override public void setNext(int cluster, int next, byte[] buffer, Consumer<Integer> markDirty) {
             markDirty.accept(cluster * 2);

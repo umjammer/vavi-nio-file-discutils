@@ -25,7 +25,6 @@ package discUtils.fat;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 
-import discUtils.streams.util.Sizes;
 import discUtils.streams.util.StreamUtilities;
 import dotnet4j.io.Stream;
 
@@ -38,20 +37,28 @@ public class FileAllocationTable {
 
     private final FatBuffer buffer;
 
-    private final int firstFatSector;
+    /** position of the first FAT in bytes */
+    private final long firstFatPosition;
 
     private final int numFats;
 
     private final Stream stream;
 
-    public FileAllocationTable(FatType type, Stream stream, int firstFatSector, int fatSize, int numFats, byte activeFat) {
+    /**
+     * @param firstFatSector in sectors of the file system
+     * @param fatSize size of a single FAT, in sectors of the file system
+     * @param bytesPerSector sector size of the file system, not always 512 (e.g. 1024 for pc98 floppy disks)
+     */
+    public FileAllocationTable(FatType type, Stream stream, int firstFatSector, int fatSize, int numFats, byte activeFat, int bytesPerSector) {
         this.stream = stream;
-        this.firstFatSector = firstFatSector;
+        this.firstFatPosition = (long) firstFatSector * bytesPerSector;
         this.numFats = numFats;
 
-logger.log(Level.TRACE, "%d, %016x".formatted(firstFatSector, (firstFatSector + fatSize * activeFat) * Sizes.Sector));
-        this.stream.position((firstFatSector + (long) fatSize * activeFat) * Sizes.Sector);
-        buffer = new FatBuffer(type, StreamUtilities.readExact(this.stream, fatSize * Sizes.Sector));
+        int fatBytes = fatSize * bytesPerSector;
+        long position = firstFatPosition + (long) fatBytes * activeFat;
+logger.log(Level.TRACE, "%d, %016x".formatted(firstFatSector, position));
+        this.stream.position(position);
+        buffer = new FatBuffer(type, StreamUtilities.readExact(this.stream, fatBytes));
     }
 
     public boolean isFree(int val) {
@@ -84,7 +91,7 @@ logger.log(Level.TRACE, "%d, %016x".formatted(firstFatSector, (firstFatSector + 
 
     public void flush() {
         for (int i = 0; i < numFats; i++) {
-            buffer.writeDirtyRegions(stream, (long) firstFatSector * Sizes.Sector + buffer.getSize() * i);
+            buffer.writeDirtyRegions(stream, firstFatPosition + buffer.getSize() * i);
         }
         buffer.clearDirtyRegions();
     }
