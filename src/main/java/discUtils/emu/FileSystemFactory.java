@@ -9,6 +9,8 @@ package discUtils.emu;
 import discUtils.core.DiscFileSystem;
 import discUtils.core.FileSystemInfo;
 import discUtils.core.FileSystemParameters;
+import discUtils.core.LogicalVolumeInfo;
+import discUtils.core.PhysicalVolumeInfo;
 import discUtils.core.VolumeInfo;
 import discUtils.core.vfs.VfsFileSystemFactory;
 import discUtils.core.vfs.VfsFileSystemInfo;
@@ -28,21 +30,26 @@ import vavi.emu.disk.LogicalDisk;
  */
 public class FileSystemFactory implements VfsFileSystemFactory {
 
-    /** TODO using thread local */
-    public static ThreadLocal<LogicalDisk> logicalDisk = new InheritableThreadLocal<>();
-
     @Override
     public FileSystemInfo[] detect(Stream stream, VolumeInfo volume) {
-        if (logicalDisk.get() != null) {
+        LogicalDisk logicalDisk = getLogicalDisk(volume);
+        if (logicalDisk != null) {
             return new FileSystemInfo[] {
-                    new VfsFileSystemInfo("EMU", logicalDisk.get().getClass().getSimpleName(), this::open)
+                    new VfsFileSystemInfo("EMU", logicalDisk.getClass().getSimpleName(), this::open)
             };
         }
 
         return new FileSystemInfo[0];
     }
 
+    /** @return null when the volume is not on a disk vavi-nio-file-emu knows the file system on */
+    private static LogicalDisk getLogicalDisk(VolumeInfo volume) {
+        PhysicalVolumeInfo physicalVolume = volume instanceof LogicalVolumeInfo lvi ? lvi.getPhysicalVolume() :
+                volume instanceof PhysicalVolumeInfo pvi ? pvi : null;
+        return physicalVolume != null && physicalVolume.getDisk() instanceof Disk disk ? disk.getLogicalDisk() : null;
+    }
+
     private DiscFileSystem open(Stream stream, VolumeInfo volumeInfo, FileSystemParameters parameters) {
-        return new EmuFileSystem(stream, logicalDisk.get(), Ownership.None, parameters);
+        return new EmuFileSystem(stream, getLogicalDisk(volumeInfo), Ownership.None, parameters);
     }
 }

@@ -42,6 +42,16 @@ public final class DiskImageFile extends VirtualDiskLayer {
     private vavi.emu.disk.Disk disk;
 
     /**
+     * The file system vavi-nio-file-emu detected, null when not found or the disk is solid.
+     */
+    private LogicalDisk logicalDisk;
+
+    /**
+     * Whether the image is [header] + sectors.
+     */
+    private boolean solid = true;
+
+    /**
      * The object that can be used to locate relative file paths.
      */
     private FileLocator fileLocator;
@@ -104,21 +114,13 @@ public final class DiskImageFile extends VirtualDiskLayer {
 
         try {
             disk = vavi.emu.disk.Disk.read(Paths.get(locator.getFullPath(path)));
-            if (disk.getSectorSize() == -1) {
-logger.log(Level.DEBUG, "no sector size, try to post read");
-                try {
-                    LogicalDisk logicalDisk = LogicalDisk.read(Path.of(locator.getFullPath(path)), disk);
-logger.log(Level.DEBUG, "logicalDisk: " + logicalDisk.getClass().getSimpleName() + ", bps: " + disk.getSectorSize() + ", offset: " + disk.getOffset());
-                    FileSystemFactory.logicalDisk.set(logicalDisk);
-                } catch (IllegalArgumentException e) { // not found for logicalDisk
-                    FileSystemFactory.logicalDisk.set(null);
-logger.log(Level.DEBUG, "no logicalDisk: " + e);
-                }
+            solid = isSolid(disk);
+            if (solid) {
+                fileStream = locator.open(path, FileMode.Open, access, share);
+                ownership = Ownership.Dispose;
+            } else {
+                logicalDisk = readLogicalDisk(Path.of(locator.getFullPath(path)), disk);
             }
-            assert disk.getSectorSize() != -1 : "bytes per sector should be defined";
-
-            fileStream = locator.open(path, FileMode.Open, access, share);
-            ownership = Ownership.Dispose;
 
             fileLocator = locator.getRelativeLocator(locator.getDirectoryFromPath(path));
             fileName = locator.getFileFromPath(path);
@@ -128,9 +130,38 @@ logger.log(Level.ERROR, e.getMessage(), e);
         }
     }
 
+    /** the sector size is unknown until sectors are read == each sector has own info == not solid */
+    private static boolean isSolid(vavi.emu.disk.Disk disk) {
+        return disk.getSectorSize() != -1;
+    }
+
+    /**
+     * loads sectors into the disk also.
+     * @return null when not found
+     */
+    private static LogicalDisk readLogicalDisk(Path path, vavi.emu.disk.Disk disk) throws IOException {
+        try {
+            LogicalDisk logicalDisk = LogicalDisk.read(path, disk);
+logger.log(Level.DEBUG, "logicalDisk: " + logicalDisk.getClass().getSimpleName() + ", bps: " + disk.getSectorSize());
+            return logicalDisk;
+        } catch (IllegalArgumentException e) {
+logger.log(Level.DEBUG, "no logicalDisk: " + e);
+            return null;
+        }
+    }
+
+    /** @return null when vavi-nio-file-emu does not know the file system on this disk */
+    LogicalDisk getLogicalDisk() {
+        return logicalDisk;
+    }
+
     @Override
     public long getCapacity() {
-        return disk.getLength();
+        if (solid) {
+            return disk.getLength();
+        } else {
+            return (long) disk.getGeometry().size() * disk.getSectorSize();
+        }
     }
 
     /**
@@ -199,8 +230,7 @@ logger.log(Level.ERROR, e.getMessage(), e);
             }
         }
 
-        DiskStream stream = new DiskStream(this.fileStream, Ownership.None, disk);
-        return stream;
+        return solid ? new DiskStream(this.fileStream, Ownership.None, disk) : new SectorDiskStream(disk);
     }
 
     /**

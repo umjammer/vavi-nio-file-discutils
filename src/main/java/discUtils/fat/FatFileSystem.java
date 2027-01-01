@@ -1112,7 +1112,8 @@ logger.log(Level.DEBUG, "%016x, %016x".formatted((bs.getReservedSectorCount() + 
                 bs.getReservedSectorCount(),
                 (int) bs.getFatSize(),
                 bs.getFatCount(),
-                bs.getActiveFat()));
+                bs.getActiveFat(),
+                bs.getBytesPerSector()));
     }
 
     private long getDirectoryEntry(Directory dir, String path, Directory[] parent) {

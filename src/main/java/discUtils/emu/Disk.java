@@ -20,6 +20,7 @@ import discUtils.core.VirtualDiskTypeInfo;
 import discUtils.streams.SparseStream;
 import discUtils.streams.util.Ownership;
 import dotnet4j.io.FileAccess;
+import vavi.emu.disk.LogicalDisk;
 
 
 /**
@@ -61,6 +62,11 @@ public final class Disk extends VirtualDisk {
      */
     Disk(FileLocator locator, String path, FileAccess access) throws IOException {
         file = new DiskImageFile(locator, path, access);
+    }
+
+    /** @return null when vavi-nio-file-emu does not know the file system on this disk */
+    LogicalDisk getLogicalDisk() {
+        return file.getLogicalDisk();
     }
 
     /**
