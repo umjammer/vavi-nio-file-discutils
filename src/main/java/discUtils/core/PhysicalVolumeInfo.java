@@ -104,6 +104,13 @@ logger.log(Level.TRACE, "partitionInfo: " + partitionInfo.getClass().getName());
     }
 
     /**
+     * Gets the disk containing the volume.
+     */
+    public VirtualDisk getDisk() {
+        return disk;
+    }
+
+    /**
      * Gets the signature of the disk containing the volume (only valid for
      * partition-type volumes).
      */

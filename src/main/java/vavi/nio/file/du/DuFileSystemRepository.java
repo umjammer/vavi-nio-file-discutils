@@ -88,7 +88,7 @@ logger.log(Level.DEBUG, "MANAGER: " + manager.getClass().getName());
 logger.log(Level.DEBUG, "LVI: " + lvi + " / " + manager.getLogicalVolumes().size());
         if (FileSystemManager.detectFileSystems(lvi).isEmpty())
             throw new IllegalArgumentException("no filesystems found in " + file);
-        FileSystemInfo fsi = FileSystemManager.detectFileSystems(lvi).get(0);
+        FileSystemInfo fsi = FileSystemManager.detectFileSystems(lvi).getFirst();
 logger.log(Level.DEBUG, "FSI: " + fsi + " / " + FileSystemManager.detectFileSystems(lvi).size());
         DiscFileSystem fs = fsi.open(lvi, new FileSystemParameters());
 logger.log(Level.DEBUG, "FS: " + fs + ", " + fs.getClass().getSimpleName());

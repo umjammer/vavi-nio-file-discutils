@@ -19,17 +19,14 @@ import discUtils.streams.util.Ownership;
 import discUtils.streams.util.StreamUtilities;
 import dotnet4j.io.SeekOrigin;
 import dotnet4j.io.Stream;
-import vavi.emu.disk.phisical.D88;
-import vavi.util.StringUtil;
 
 
 /**
- * DiskStream.
- *
- * TODO separate D88(CHD) dedicated stream
+ * The contents of a solid disk image. ([header] + sectors)
  *
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (umjammer)
  * @version 0.00 2025/11/05 umjammer initial version <br>
+ * @see SectorDiskStream for NOT solid disk images
  */
 public class DiskStream extends SparseStream {
 
@@ -97,26 +94,9 @@ public class DiskStream extends SparseStream {
         }
     }
 
-    /** for D88 */
-    private int[] chs;
-    /** for D88 */
-    private int pos;
-
     /** */
     private void positionInternal(long value) {
-        if (value != 0 && disk instanceof D88) {
-            // for NOT solid disk (TODO this is ad-hoc because VirtualDisk is for solid disk)
-            int sectorOffset = (((int) value / disk.getSectorSize()) * disk.getSectorSize()) + (int) disk.getOffset() - 16;
-            chs = disk.search(sectorOffset);
-            if (chs == null) {
-logger.log(Level.TRACE, "no such sector of offset: argument: %08x, actual: %08x".formatted(sectorOffset, sectorOffset + disk.getOffset() - 16));
-                throw new dotnet4j.io.IOException("no such sector of offset: %08x".formatted(sectorOffset));
-            }
-logger.log(Level.TRACE, "hit sector of offset: chs[%d,%d,%d], argument: %08x, search: %08x".formatted(chs[0], chs[1], chs[2], value, sectorOffset));
-            this.pos = (int) value;
-        } else {
-            fileStream.position(value + disk.getOffset());
-        }
+        fileStream.position(value + disk.getOffset());
     }
 
     @Override public void position(long value) {
@@ -135,7 +115,7 @@ logger.log(Level.TRACE, "hit sector of offset: chs[%d,%d,%d], argument: %08x, se
     @Override public int read(byte[] buffer, int offset, int count) {
         checkDisposed();
 //new Exception().printStackTrace(System.err);
-logger.log(Level.DEBUG, "READ: %08x, %d, %d".formatted(disk instanceof D88 ? pos : fileStream.position(), offset, count));
+logger.log(Level.DEBUG, "READ: %08x, %d, %d".formatted(fileStream.position(), offset, count));
         if (atEof || fileStream.position() > disk.getLength()) {
             atEof = true;
             throw new dotnet4j.io.IOException("Attempt to read beyond end of file");
@@ -146,17 +126,7 @@ logger.log(Level.DEBUG, "READ: %08x, %d, %d".formatted(disk instanceof D88 ? pos
             return 0;
         }
 
-        if (position() != 0 && disk instanceof D88) {
-            // for NOT solid disk (TODO this is ad-hoc because VirtualDisk is for solid disk)
-            byte[] sectorData = disk.getSector(chs[0], chs[1], chs[2]).data;
-            int secPos = pos % disk.getSectorSize();
-            System.arraycopy(sectorData, secPos, buffer, offset, Math.min(count, sectorData.length - secPos)); // TODO multiple sector reading
-logger.log(Level.TRACE, "sector[c: %d, h: %d, s: %s] ofs: %08x, len: %08x, sec: %08x%n%s".formatted(chs[0], chs[1], chs[2], offset % disk.getSectorSize(), count, disk.getSectorSize(), StringUtil.getDump(buffer, offset, count)));
-        } else {
-if (position() == 0) { logger.log(Level.TRACE, "position: 0"); }
-            // for solid disk (both jnode and vavi-nio-file-emu)
-            StreamUtilities.readExact(fileStream, buffer, offset, count);
-        }
+        StreamUtilities.readExact(fileStream, buffer, offset, count);
 
         return count;
     }
@@ -165,7 +135,7 @@ if (position() == 0) { logger.log(Level.TRACE, "position: 0"); }
         checkDisposed();
         long effectiveOffset = offset;
         if (origin == dotnet4j.io.SeekOrigin.Current) {
-            effectiveOffset += fileStream.position();
+            effectiveOffset += position();
         } else if (origin == dotnet4j.io.SeekOrigin.End) {
             effectiveOffset += disk.getLength();
         }
@@ -175,8 +145,8 @@ if (position() == 0) { logger.log(Level.TRACE, "position: 0"); }
         if (effectiveOffset < 0) {
             throw new dotnet4j.io.IOException("Attempt to move before beginning of disk");
         }
-        positionInternal(disk.getOffset() + effectiveOffset);
-        return fileStream.position() - disk.getOffset();
+        positionInternal(effectiveOffset);
+        return effectiveOffset;
     }
 
     @Override public void setLength(long value) {
