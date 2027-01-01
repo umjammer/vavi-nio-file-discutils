@@ -149,10 +149,6 @@
       <id>gitlab-maven</id> <!-- vavi-nio-file-emu -->
       <url>https://gitlab.com/api/v4/projects/31203504/packages/maven</url>
     </repository>
-    <repository>
-      <id>dcache-releases</id> <!-- nfs4j, not on maven central -->
-      <url>https://download.dcache.org/nexus/content/repositories/releases</url>
-    </repository>
   </repositories>
 
   <dependencyManagement>
